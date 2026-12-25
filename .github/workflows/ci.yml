@@ -22,12 +22,14 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # Intel, because GitHub drops macos-latest (Apple silicon) jobs when it has no machine free.
+        # GitHub retires macos-15-intel in November 2027.
+        os: [ubuntu-latest, macos-15-intel]
         node: [20, 22, 24]
         include:
           - os: ubuntu-latest
             os-name: Ubuntu
-          - os: macos-latest
+          - os: macos-15-intel
             os-name: macOS
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
